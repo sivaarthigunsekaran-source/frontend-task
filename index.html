@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow helps you manage work faster, automate processes, track analytics, and collaborate with your team in real-time.">
+  <title>TaskFlow | Manage Work Faster & Automate Workflows</title>
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- JavaScript (Deferred) -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Sticky Header & Navigation -->
+  <header id="header" class="site-header">
+    <div class="container header-container">
+      <a href="#home" class="logo" aria-label="TaskFlow Home">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+          <path d="M9 16L14 21L23 10M14 21L23 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">TaskFlow</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#blog" class="nav-link">Blog</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <!-- Moon Icon (Dark Mode trigger) -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Light Mode trigger) -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- CTA Button Desktop -->
+        <a href="#pricing" class="btn btn-primary btn-header">Start Free</a>
+
+        <!-- Hamburger Menu Button -->
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle mobile menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line class="line-top" x1="3" y1="12" x2="21" y2="12"></line>
+            <line class="line-mid" x1="3" y1="6" x2="21" y2="6"></line>
+            <line class="line-bot" x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-new">
+            <span class="badge-text">New Version 2.0 is Live</span>
+            <span class="badge-arrow">→</span>
+          </div>
+          <h1 class="hero-title">Manage Work Faster with <span class="gradient-text">TaskFlow</span></h1>
+          <p class="hero-subtitle">Supercharge your team's productivity. Build automated workflows, analyze performance metrics in real-time, and collaborate seamlessly on a single cloud platform.</p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+          </div>
+          <div class="hero-trust">
+            <p>Trusted by forward-thinking teams globally</p>
+            <div class="trust-logos">
+              <span>Google</span>
+              <span>Stripe</span>
+              <span>Slack</span>
+              <span>Airbnb</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <!-- Interactive Mockup SVG -->
+          <svg width="520" height="420" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <!-- Background Card -->
+            <rect x="20" y="20" width="480" height="380" rx="16" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="2" class="mockup-bg"/>
+            <!-- Header bar -->
+            <rect x="35" y="35" width="450" height="40" rx="8" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5"/>
+            <circle cx="55" cy="55" r="6" fill="#ef4444"/>
+            <circle cx="75" cy="55" r="6" fill="#f59e0b"/>
+            <circle cx="95" cy="55" r="6" fill="#10b981"/>
+            
+            <!-- Side panel -->
+            <rect x="35" y="90" width="110" height="290" rx="8" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5"/>
+            <rect x="45" y="105" width="90" height="12" rx="4" fill="var(--border-color)"/>
+            <rect x="45" y="130" width="70" height="10" rx="3" fill="var(--primary-light)"/>
+            <rect x="45" y="155" width="80" height="10" rx="3" fill="var(--border-color)"/>
+            <rect x="45" y="180" width="60" height="10" rx="3" fill="var(--border-color)"/>
+            
+            <!-- Content Dashboard layout -->
+            <!-- Task Column 1 (To Do) -->
+            <rect x="160" y="90" width="155" height="290" rx="8" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5"/>
+            <text x="172" y="112" font-family="'Inter', sans-serif" font-weight="600" font-size="11" fill="var(--text-color)">TO DO (3)</text>
+            <!-- Card 1 -->
+            <g class="float-animation-1">
+              <rect x="168" y="125" width="139" height="65" rx="6" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.02))"/>
+              <rect x="178" y="137" width="80" height="8" rx="3" fill="var(--text-color)"/>
+              <rect x="178" y="152" width="120" height="6" rx="2" fill="var(--text-muted)"/>
+              <rect x="178" y="162" width="60" height="6" rx="2" fill="var(--text-muted)"/>
+              <rect x="178" y="174" width="40" height="8" rx="4" fill="var(--accent-color)" fill-opacity="0.2"/>
+            </g>
+            <!-- Card 2 -->
+            <g class="float-animation-2">
+              <rect x="168" y="200" width="139" height="55" rx="6" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5"/>
+              <rect x="178" y="212" width="90" height="8" rx="3" fill="var(--text-color)"/>
+              <rect x="178" y="227" width="110" height="6" rx="2" fill="var(--text-muted)"/>
+              <circle cx="288" cy="237" r="10" fill="var(--primary-color)"/>
+              <path d="M285 237h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            
+            <!-- Task Column 2 (In Progress) -->
+            <rect x="330" y="90" width="155" height="290" rx="8" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5"/>
+            <text x="342" y="112" font-family="'Inter', sans-serif" font-weight="600" font-size="11" fill="var(--text-color)">IN PROGRESS (1)</text>
+            <!-- Card 3 -->
+            <g class="float-animation-3">
+              <rect x="338" y="125" width="139" height="90" rx="6" fill="var(--card-bg)" stroke="var(--primary-color)" stroke-width="1.5" filter="drop-shadow(0 4px 12px rgba(99, 102, 241, 0.1))"/>
+              <rect x="348" y="137" width="100" height="8" rx="3" fill="var(--text-color)"/>
+              <rect x="348" y="152" width="120" height="6" rx="2" fill="var(--text-muted)"/>
+              <rect x="348" y="162" width="90" height="6" rx="2" fill="var(--text-muted)"/>
+              <rect x="348" y="174" width="55" height="8" rx="4" fill="var(--primary-color)" fill-opacity="0.15"/>
+              <!-- Chart bar / Progress indicator -->
+              <rect x="348" y="195" width="120" height="4" rx="2" fill="var(--border-color)"/>
+              <rect x="348" y="195" width="85" height="4" rx="2" fill="var(--primary-color)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Powerful Features</span>
+          <h2 class="section-title">Built to Simplify Your Workday</h2>
+          <p class="section-subtitle">Ditch the spreadsheets and fragmented tools. TaskFlow delivers all the core modules you need to operate at peak efficiency.</p>
+        </div>
+        <div class="features-grid">
+          <!-- Card 1: Team Collaboration -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Team Collaboration</h3>
+            <p class="feature-desc">Work together effortlessly in real-time. Share notes, delegate tasks, and chat with team members right inside projects.</p>
+          </div>
+
+          <!-- Card 2: Smart Analytics -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Analytics</h3>
+            <p class="feature-desc">Track productivity indexes, target deadlines, and project health metrics with built-in interactive dashboards.</p>
+          </div>
+
+          <!-- Card 3: Workflow Automation -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="feature-title">Workflow Automation</h3>
+            <p class="feature-desc">Automate repetitive processes with ease. Trigger status changes, email updates, and assignments in one click.</p>
+          </div>
+
+          <!-- Card 4: AI Insights -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Insights</h3>
+            <p class="feature-desc">Predict project delays, receive context-aware tips, and summarize thread histories using advanced AI models.</p>
+          </div>
+
+          <!-- Card 5: Cloud Sync -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-.01M17 14h.01M13 18h.01M12 10h.01M11 14h.01M7 18h.01M20.39 12A8 8 0 1 0 3 16.3M20.39 12a5 5 0 0 0-4.63-3.6 5.5 5.5 0 0 0-10.23 2.1 5 5 0 0 0 0 1.2M20.39 12h-2.4a5 5 0 0 1-5.6-5.6V6"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Cloud Sync</h3>
+            <p class="feature-desc">Access your workspace securely from anywhere. Seamless multi-device sync guarantees zero data loss.</p>
+          </div>
+
+          <!-- Card 6: Real-time Updates -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Real-time Updates</h3>
+            <p class="feature-desc">Receive instant web pushes, Slack messages, or email alerts the second a task status changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pricing Section -->
+    <section id="pricing" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple Pricing</span>
+          <h2 class="section-title">Fair Plans for Every Team Size</h2>
+          <p class="section-subtitle">Start free and scale as you grow. No hidden setups or long-term contracts.</p>
+
+          <!-- Toggle Option -->
+          <div class="billing-toggle-container">
+            <span class="toggle-label" id="label-monthly">Monthly</span>
+            <button id="billing-toggle-btn" class="billing-toggle-btn" aria-checked="false" role="switch" aria-label="Toggle billing frequency">
+              <span class="toggle-slider"></span>
+            </button>
+            <span class="toggle-label" id="label-annually">Annually</span>
+            <span class="discount-badge">Save 20%</span>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter Plan -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3 class="plan-name">Starter</h3>
+              <p class="plan-desc">For individuals and small teams getting started.</p>
+              <div class="plan-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount" id="price-starter">0</span>
+                <span class="price-period">/mo</span>
+              </div>
+            </div>
+            <div class="pricing-body">
+              <ul class="pricing-features">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Up to 5 active projects
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Basic collaboration
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  2 GB cloud storage
+                </li>
+                <li class="disabled">
+                  <svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Advanced AI Insights
+                </li>
+                <li class="disabled">
+                  <svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Premium SLA Support
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-outline btn-full">Get Started</a>
+            </div>
+          </div>
+
+          <!-- Professional Plan (Highlighted) -->
+          <div class="pricing-card highlighted">
+            <span class="recommend-badge">Most Popular</span>
+            <div class="pricing-header">
+              <h3 class="plan-name">Professional</h3>
+              <p class="plan-desc">For growing organizations seeking deep custom tools.</p>
+              <div class="plan-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount" id="price-professional">29</span>
+                <span class="price-period">/mo</span>
+              </div>
+            </div>
+            <div class="pricing-body">
+              <ul class="pricing-features">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <strong>Unlimited</strong> active projects
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Real-time analytics
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  50 GB cloud storage
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Advanced AI Insights
+                </li>
+                <li class="disabled">
+                  <svg class="close-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Dedicated SLA Support
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-full">Start Free Trial</a>
+            </div>
+          </div>
+
+          <!-- Enterprise Plan -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3 class="plan-name">Enterprise</h3>
+              <p class="plan-desc">For large teams with advanced security requirements.</p>
+              <div class="plan-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount" id="price-enterprise">99</span>
+                <span class="price-period">/mo</span>
+              </div>
+            </div>
+            <div class="pricing-body">
+              <ul class="pricing-features">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Everything in Professional
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Custom system integrations
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <strong>Unlimited</strong> cloud storage
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  24/7 Dedicated SLA Support
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  99.9% Uptime Guarantee
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-outline btn-full">Contact Sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Blog Section -->
+    <section id="blog" class="blog-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TaskFlow Blog</span>
+          <h2 class="section-title">Latest Productivity Insights</h2>
+          <p class="section-subtitle">Tips, guides, and tutorials from workspace specialists to optimize workflows.</p>
+        </div>
+
+        <!-- Dynamic Container for Blog Posts -->
+        <div id="blog-posts-container" class="blog-grid" aria-live="polite">
+          <!-- Skeleton Loading States (Generated dynamically or rendered as default) -->
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line title"></div>
+              <div class="skeleton-line text"></div>
+              <div class="skeleton-line text short"></div>
+              <div class="skeleton-line link"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-container">
+        <div class="contact-info">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Ready to Transform Your Workflow?</h2>
+          <p class="section-subtitle">Have questions about TaskFlow, features, or custom pricing plans? Reach out and we'll reply under 24 hours.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>support@taskflow.io</span>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>+1 (800) 555-TASK</span>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>San Francisco, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contact-form" class="contact-form" novalidate>
+            <!-- Form Name Field -->
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required aria-required="true">
+              <span class="error-message" id="error-name" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Form Email Field -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required aria-required="true">
+              <span class="error-message" id="error-email" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Form Message Field -->
+            <div class="form-group">
+              <label for="message" class="form-label">Your Message</label>
+              <textarea id="message" name="message" class="form-control" rows="5" placeholder="Tell us about your team and what you are looking to build..." required aria-required="true"></textarea>
+              <span class="error-message" id="error-message" role="alert" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Message
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo" aria-label="TaskFlow Home">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="url(#footer-logo-grad)"/>
+            <path d="M9 16L14 21L23 10M14 21L23 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="footer-logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">TaskFlow</span>
+        </a>
+        <p class="footer-description">Manage work faster, design beautiful automated pipelines, and collaborate with ease in our state-of-the-art SaaS platform.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-title">Product</h4>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+          <li><a href="#home">Platform Updates</a></li>
+          <li><a href="#features">AI Tools</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#blog">Blog Insights</a></li>
+          <li><a href="#home">Support Help</a></li>
+          <li><a href="#contact">Contact Sales</a></li>
+          <li><a href="#home">API Docs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-title">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Privacy Policy</a></li>
+          <li><a href="#home">Terms of Service</a></li>
+          <li><a href="#home">Cookie Settings</a></li>
+          <li><a href="#home">Security Standards</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="copyright">&copy; <span id="current-year"></span> TaskFlow Inc. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#home" aria-label="Twitter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+        </a>
+        <a href="#home" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+        <a href="#home" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Success Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+</body>
+</html>
