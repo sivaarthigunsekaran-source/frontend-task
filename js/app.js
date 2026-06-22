@@ -18,6 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Pricing Table Toggle
   initPricingToggle();
+
+  // Initialize Contact Form Validation
+  initContactFormValidation();
 });
 
 /**
@@ -248,4 +251,116 @@ function initPricingToggle() {
       element.classList.remove('price-changing');
     }, 150);
   }
+}
+
+/**
+ * Contact Form Validation & Submission toast notifications
+ */
+function initContactFormValidation() {
+  const form = document.getElementById('contact-form');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const messageInput = document.getElementById('message');
+
+  if (!form || !nameInput || !emailInput || !messageInput) return;
+
+  // Real-time validation listeners
+  nameInput.addEventListener('input', () => validateField(nameInput, 'Full Name is required (minimum 2 characters).', val => val.trim().length >= 2));
+  emailInput.addEventListener('input', () => validateField(emailInput, 'Please enter a valid email address.', val => /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val)));
+  messageInput.addEventListener('input', () => validateField(messageInput, 'Message is required (minimum 10 characters).', val => val.trim().length >= 10));
+
+  // Form submit listener
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Validate all fields
+    const isNameValid = validateField(nameInput, 'Full Name is required (minimum 2 characters).', val => val.trim().length >= 2);
+    const isEmailValid = validateField(emailInput, 'Please enter a valid email address.', val => /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val));
+    const isMessageValid = validateField(messageInput, 'Message is required (minimum 10 characters).', val => val.trim().length >= 10);
+
+    if (isNameValid && isEmailValid && isMessageValid) {
+      // Simulate form submission
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending...';
+
+      setTimeout(() => {
+        // Show success notification
+        showToast('Success', 'Thank you! Your message has been sent successfully.');
+        
+        // Reset form
+        form.reset();
+        
+        // Reset validation styling
+        [nameInput, emailInput, messageInput].forEach(input => {
+          input.classList.remove('invalid');
+          input.removeAttribute('aria-invalid');
+          const errorMsg = document.getElementById(`error-${input.id}`);
+          if (errorMsg) errorMsg.textContent = '';
+        });
+
+        // Restore button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }, 1000);
+    }
+  });
+
+  // Dynamic validator helper
+  function validateField(input, errorMessage, validatorFn) {
+    const errorContainer = document.getElementById(`error-${input.id}`);
+    const isValid = validatorFn(input.value);
+
+    if (!isValid) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+      if (errorContainer) {
+        errorContainer.textContent = errorMessage;
+      }
+    } else {
+      input.classList.remove('invalid');
+      input.removeAttribute('aria-invalid');
+      if (errorContainer) {
+        errorContainer.textContent = '';
+      }
+    }
+
+    return isValid;
+  }
+}
+
+/**
+ * Toast Notification system
+ * Renders dynamic success boxes with auto-dismiss triggers
+ */
+function showToast(title, message) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'alert');
+
+  toast.innerHTML = `
+    <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <div class="toast-content">
+      <div class="toast-title">${title}</div>
+      <div class="toast-message">${message}</div>
+    </div>
+  `;
+
+  container.appendChild(toast);
+
+  // Auto-dismiss setup
+  setTimeout(() => {
+    toast.classList.add('hiding');
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 4000);
 }
