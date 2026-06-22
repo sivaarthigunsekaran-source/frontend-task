@@ -676,6 +676,12 @@ section {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.price-amount.price-changing {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .price-period {
