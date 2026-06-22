@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Contact Form Validation
   initContactFormValidation();
+
+  // Initialize Blog API
+  initBlogAPI();
 });
 
 /**
@@ -363,4 +366,130 @@ function showToast(title, message) {
       toast.remove();
     }, 300);
   }, 4000);
+}
+
+/**
+ * Blog API Integration
+ * Fetches posts from jsonplaceholder and renders them with custom skeletons and retry states
+ */
+function initBlogAPI() {
+  const container = document.getElementById('blog-posts-container');
+  if (!container) return;
+
+  // Cache the default skeleton layout
+  const skeletonHTML = `
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line text"></div>
+        <div class="skeleton-line text short"></div>
+        <div class="skeleton-line link"></div>
+      </div>
+    </div>
+  `;
+  const fullSkeletonHTML = skeletonHTML.repeat(6);
+
+  // Categories & metadata mapping for premium card visual feel
+  const postMetadata = [
+    { category: 'Management', readTime: '5 min read', icon: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>' },
+    { category: 'Automation', readTime: '8 min read', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>' },
+    { category: 'Collaboration', readTime: '4 min read', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>' },
+    { category: 'Analytics', readTime: '6 min read', icon: '<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>' },
+    { category: 'Cloud Sync', readTime: '10 min read', icon: '<path d="M18 10h-.01M17 14h.01M13 18h.01M12 10h.01M11 14h.01M7 18h.01M20.39 12A8 8 0 1 0 3 16.3M20.39 12a5 5 0 0 0-4.63-3.6 5.5 5.5 0 0 0-10.23 2.1 5 5 0 0 0 0 1.2M20.39 12h-2.4a5 5 0 0 1-5.6-5.6V6"></path>' },
+    { category: 'AI Insights', readTime: '7 min read', icon: '<circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path>' }
+  ];
+
+  async function fetchPosts() {
+    // Show skeletons and clear container
+    container.innerHTML = fullSkeletonHTML;
+
+    try {
+      // Fetch posts (add minor timeout simulation to appreciate the skeleton animation)
+      const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+      const posts = await response.json();
+      const latestPosts = posts.slice(0, 6);
+
+      // Create DocumentFragment for optimized layout calculations
+      const fragment = document.createDocumentFragment();
+
+      latestPosts.forEach((post, index) => {
+        const meta = postMetadata[index % postMetadata.length];
+        
+        // Capitalize post title
+        const formattedTitle = post.title.charAt(0).toUpperCase() + post.title.slice(1);
+        
+        const card = document.createElement('article');
+        card.className = 'blog-card';
+        
+        card.innerHTML = `
+          <div class="blog-card-image">
+            <svg class="blog-card-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              ${meta.icon}
+            </svg>
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="category">${meta.category}</span>
+              <span class="dot">•</span>
+              <span class="read-time">${meta.readTime}</span>
+            </div>
+            <h3 class="blog-card-title">${formattedTitle}</h3>
+            <p class="blog-card-desc">${post.body}</p>
+            <a href="#blog" class="blog-card-link" aria-label="Read more about: ${formattedTitle}">
+              Read Article
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      // Clear skeletons and inject fragment
+      container.innerHTML = '';
+      container.appendChild(fragment);
+
+    } catch (error) {
+      console.error('Failed to load blog posts:', error);
+      
+      // Render clean error card
+      container.innerHTML = `
+        <div class="blog-error-container" role="alert">
+          <svg class="blog-error-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <h3 class="blog-error-title">Couldn't load insights</h3>
+          <p class="blog-error-msg">Something went wrong while retrieving our latest articles. Please verify your connection and try again.</p>
+          <button id="blog-retry-btn" class="btn btn-outline">
+            Try Again
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+
+      // Bind retry listener
+      const retryBtn = document.getElementById('blog-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          fetchPosts();
+        });
+      }
+    }
+  }
+
+  // Load blog posts initially
+  fetchPosts();
 }
